@@ -5,9 +5,107 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:BudgetApp"
         mc:Ignorable="d"
-        Title="Budget App" Height="600" Width="900">
+        Title="Budget App" Height="600" Width="900"
+        Background="{DynamicResource AppBackgroundBrush}">
 
     <Window.Resources>
+        <SolidColorBrush x:Key="AppBackgroundBrush" Color="#F3F4F6" />
+        <SolidColorBrush x:Key="PanelBackgroundBrush" Color="#FFFFFF" />
+        <SolidColorBrush x:Key="AccentBrush" Color="#2563EB" />
+        <SolidColorBrush x:Key="AccentLightBrush" Color="#DBEAFE" />
+        <SolidColorBrush x:Key="TextPrimaryBrush" Color="#111827" />
+        <SolidColorBrush x:Key="TextSecondaryBrush" Color="#4B5563" />
+
+        <Style TargetType="GroupBox">
+            <!-- Basic defaults -->
+            <Setter Property="Margin" Value="0,0,0,0" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="Background" Value="{StaticResource PanelBackgroundBrush}" />
+            <Setter Property="BorderBrush" Value="{StaticResource AccentLightBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}" />
+
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="GroupBox">
+                        <Border x:Name="CardBorder"
+                        Background="{TemplateBinding Background}"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        CornerRadius="6"
+                        SnapsToDevicePixels="True">
+
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="*"/>
+                                </Grid.RowDefinitions>
+
+                                <Border Background="{StaticResource AccentLightBrush}"
+                                CornerRadius="6,6,0,0"
+                                Padding="8,4"
+                                Grid.Row="0">
+                                    <ContentPresenter Content="{TemplateBinding Header}"
+                                              RecognizesAccessKey="True" />
+                                </Border>
+
+                                <ContentPresenter Grid.Row="1"
+                                          Margin="8"
+                                          Content="{TemplateBinding Content}" />
+                            </Grid>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style TargetType="Button">
+            <Setter Property="Margin" Value="0,0,5,0" />
+            <Setter Property="Padding" Value="6,3" />
+            <Setter Property="Background" Value="{StaticResource AccentBrush}" />
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="BorderBrush" Value="{StaticResource AccentBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="HorizontalAlignment" Value="Left" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border"
+                        Background="{TemplateBinding Background}"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        CornerRadius="4"
+                        Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                      VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border"
+                                Property="Background"
+                                Value="{StaticResource AccentLightBrush}" />
+                            </Trigger>
+
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="border"
+                                Property="Background"
+                                Value="#FFDDDDDD" />
+                                <Setter Property="Foreground"
+                                Value="#FF888888" />
+                                <Setter Property="Cursor"
+                                Value="Arrow" />
+                            </Trigger>
+
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
         <Style x:Key="InvisibleButton" TargetType="Button">
             <Setter Property="Template">
                 <Setter.Value>
@@ -15,6 +113,95 @@
                         <ContentPresenter
                             HorizontalAlignment="Center"
                             VerticalAlignment="Center" />
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="FocusVisual">
+            <Setter Property="Control.Template">
+                <Setter.Value>
+                    <ControlTemplate>
+                        <Rectangle Margin="2" StrokeDashArray="1 2" Stroke="{DynamicResource {x:Static SystemColors.ControlTextBrushKey}}" SnapsToDevicePixels="true" StrokeThickness="1"/>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="OptionMarkFocusVisual">
+            <Setter Property="Control.Template">
+                <Setter.Value>
+                    <ControlTemplate>
+                        <Rectangle Margin="14,0,0,0" StrokeDashArray="1 2" Stroke="{DynamicResource {x:Static SystemColors.ControlTextBrushKey}}" SnapsToDevicePixels="true" StrokeThickness="1"/>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <SolidColorBrush x:Key="OptionMark.Static.Background" Color="#FFFFFFFF"/>
+        <SolidColorBrush x:Key="OptionMark.Static.Border" Color="#FF707070"/>
+        <SolidColorBrush x:Key="OptionMark.Static.Glyph" Color="#FF212121"/>
+        <SolidColorBrush x:Key="OptionMark.MouseOver.Background" Color="#FFF3F9FF"/>
+        <SolidColorBrush x:Key="OptionMark.MouseOver.Border" Color="#FF5593FF"/>
+        <SolidColorBrush x:Key="OptionMark.MouseOver.Glyph" Color="#FF212121"/>
+        <SolidColorBrush x:Key="OptionMark.Pressed.Background" Color="#FFD9ECFF"/>
+        <SolidColorBrush x:Key="OptionMark.Pressed.Border" Color="#FF3C77DD"/>
+        <SolidColorBrush x:Key="OptionMark.Pressed.Glyph" Color="#FF212121"/>
+        <SolidColorBrush x:Key="OptionMark.Disabled.Background" Color="#FFE6E6E6"/>
+        <SolidColorBrush x:Key="OptionMark.Disabled.Border" Color="#FFBCBCBC"/>
+        <SolidColorBrush x:Key="OptionMark.Disabled.Glyph" Color="#FF707070"/>
+        <Style x:Key="LargeCheckBoxStyle" TargetType="{x:Type CheckBox}">
+            <Setter Property="FocusVisualStyle" Value="{StaticResource FocusVisual}"/>
+            <Setter Property="Background" Value="{StaticResource OptionMark.Static.Background}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource OptionMark.Static.Border}"/>
+            <Setter Property="Foreground" Value="{DynamicResource {x:Static SystemColors.ControlTextBrushKey}}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type CheckBox}">
+                        <Grid x:Name="templateRoot" Background="Transparent" SnapsToDevicePixels="True">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Border x:Name="checkBoxBorder" Width="15" Height="15" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" Margin="1" VerticalAlignment="{TemplateBinding VerticalContentAlignment}">
+                                <Grid x:Name="markGrid">
+                                    <Path x:Name="optionMark" Data="F1 M 9.97498,1.22334L 4.6983,9.09834L 4.52164,9.09834L 0,5.19331L 1.27664,3.52165L 4.255,6.08833L 8.33331,1.52588e-005L 9.97498,1.22334 Z " Fill="{StaticResource OptionMark.Static.Glyph}" Margin="1" Opacity="0" Stretch="None"/>
+                                    <Rectangle x:Name="indeterminateMark" Fill="{StaticResource OptionMark.Static.Glyph}" Margin="2" Opacity="0"/>
+                                </Grid>
+                            </Border>
+                            <ContentPresenter x:Name="contentPresenter" Grid.Column="1" Focusable="False" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" Margin="{TemplateBinding Padding}" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="HasContent" Value="true">
+                                <Setter Property="FocusVisualStyle" Value="{StaticResource OptionMarkFocusVisual}"/>
+                                <Setter Property="Padding" Value="4,-1,0,0"/>
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="true">
+                                <Setter Property="Background" TargetName="checkBoxBorder" Value="{StaticResource OptionMark.MouseOver.Background}"/>
+                                <Setter Property="BorderBrush" TargetName="checkBoxBorder" Value="{StaticResource OptionMark.MouseOver.Border}"/>
+                                <Setter Property="Fill" TargetName="optionMark" Value="{StaticResource OptionMark.MouseOver.Glyph}"/>
+                                <Setter Property="Fill" TargetName="indeterminateMark" Value="{StaticResource OptionMark.MouseOver.Glyph}"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="false">
+                                <Setter Property="Background" TargetName="checkBoxBorder" Value="{StaticResource OptionMark.Disabled.Background}"/>
+                                <Setter Property="BorderBrush" TargetName="checkBoxBorder" Value="{StaticResource OptionMark.Disabled.Border}"/>
+                                <Setter Property="Fill" TargetName="optionMark" Value="{StaticResource OptionMark.Disabled.Glyph}"/>
+                                <Setter Property="Fill" TargetName="indeterminateMark" Value="{StaticResource OptionMark.Disabled.Glyph}"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="true">
+                                <Setter Property="Background" TargetName="checkBoxBorder" Value="{StaticResource OptionMark.Pressed.Background}"/>
+                                <Setter Property="BorderBrush" TargetName="checkBoxBorder" Value="{StaticResource OptionMark.Pressed.Border}"/>
+                                <Setter Property="Fill" TargetName="optionMark" Value="{StaticResource OptionMark.Pressed.Glyph}"/>
+                                <Setter Property="Fill" TargetName="indeterminateMark" Value="{StaticResource OptionMark.Pressed.Glyph}"/>
+                            </Trigger>
+                            <Trigger Property="IsChecked" Value="true">
+                                <Setter Property="Opacity" TargetName="optionMark" Value="1"/>
+                                <Setter Property="Opacity" TargetName="indeterminateMark" Value="0"/>
+                            </Trigger>
+                            <Trigger Property="IsChecked" Value="{x:Null}">
+                                <Setter Property="Opacity" TargetName="optionMark" Value="0"/>
+                                <Setter Property="Opacity" TargetName="indeterminateMark" Value="1"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
                     </ControlTemplate>
                 </Setter.Value>
             </Setter>
@@ -48,7 +235,8 @@
                        FontSize="24"
                        FontWeight="Bold"
                        VerticalAlignment="Center"
-                       Margin="15,0"/>
+                       Margin="15,0"
+                       Foreground="{StaticResource TextPrimaryBrush}"/>
 
             <Button Style="{StaticResource InvisibleButton}"
                     Command="{Binding NextMonthCommand}">
@@ -75,8 +263,15 @@
                                             DisplayMemberBinding="{Binding Year}" />
                             <GridViewColumn Header="Month" Width="60"
                                             DisplayMemberBinding="{Binding Month}" />
-                            <GridViewColumn Header="Income?" Width="70"
-                                            DisplayMemberBinding="{Binding IsIncome}" />
+                            <GridViewColumn Header="Income?" Width="70">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <CheckBox IsChecked="{Binding IsIncome}" 
+                                                  IsEnabled="False" 
+                                                  HorizontalAlignment="Center"/>
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
                             <GridViewColumn Header="Amount" Width="100">
                                 <GridViewColumn.DisplayMemberBinding>
                                     <Binding Path="Amount" StringFormat="{}{0:F2}" />
@@ -87,20 +282,20 @@
                 </ListView>
 
                 <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,8,0,0">
-                    <StackPanel Margin="0,0,10,0">
+                    <StackPanel Margin="0,0,15,0">
                         <TextBlock Text="Category"></TextBlock>
                         <TextBox Width="120"
                                  Text="{Binding NewCategory, UpdateSourceTrigger=PropertyChanged}" />
                     </StackPanel>
 
-                    <StackPanel Margin="0,0,10,0">
+                    <StackPanel Margin="0,0,15,0">
                         <TextBlock Text="Amount"/>
                         <TextBox Width="80"
                                 Text="{Binding NewAmountText, UpdateSourceTrigger=PropertyChanged}" />
                     </StackPanel>
 
-                    <StackPanel Margin="0,0,10,0" VerticalAlignment="Center">
-                        <CheckBox Content="Income"
+                    <StackPanel Margin="0,0,15,0" VerticalAlignment="Center">
+                        <CheckBox Style="{StaticResource LargeCheckBoxStyle}" Content="Income"
                                   IsChecked="{Binding NewIsIncome}" />
                     </StackPanel>
 
@@ -108,7 +303,7 @@
                             Width="80"
                             VerticalAlignment="Center"
                             Command="{Binding AddTransactionCommand}"
-                            Margin="0,0,5,0" />
+                            Margin="0,0,15,0" />
 
                     <Button Content="Delete"
                             Width="80"
@@ -135,9 +330,15 @@
                                             DisplayMemberBinding="{Binding Frequency}" />
                             <GridViewColumn Header="Yearly Month" Width="90"
                                             DisplayMemberBinding="{Binding Month}" />
-                            <GridViewColumn Header="Income?" Width="70"
-                                            DisplayMemberBinding="{Binding IsIncome}" />
-                            <GridViewColumn Header="Amount (this month)" Width="120">
+                            <GridViewColumn Header="Income?" Width="80">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <CheckBox IsChecked="{Binding IsIncome}"
+                                                  IsEnabled="False" />
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+                            <GridViewColumn Header="Amount (this month)" Width="125">
                                 <GridViewColumn.DisplayMemberBinding>
                                     <Binding Path="MonthlyPortion" StringFormat="{}{0:F2}" />
                                 </GridViewColumn.DisplayMemberBinding>
@@ -148,24 +349,25 @@
 
                 <StackPanel Grid.Row="1" Orientation="Vertical" Margin="0,8,0,0">
                     <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
-                        <StackPanel Margin="0,0,10,0">
+                        <StackPanel Margin="0,0,15,0">
                             <TextBlock Text="Category"/>
                             <TextBox Width="120"
                                      Text="{Binding NewRecurringCategory, UpdateSourceTrigger=PropertyChanged}" />
                         </StackPanel>
 
-                        <StackPanel Margin="0,0,10,0">
+                        <StackPanel Margin="0,0,15,0">
                             <TextBlock Text="Amount"/>
                             <TextBox Width="80"
                                      Text="{Binding NewRecurringAmountText, UpdateSourceTrigger=PropertyChanged}" />
                         </StackPanel>
 
-                        <StackPanel Margin="0,0,10,0" VerticalAlignment="Center">
+                        <StackPanel Margin="0,0,15,0" VerticalAlignment="Center">
                             <CheckBox Content="Income"
-                              IsChecked="{Binding NewRecurringIsIncome}" />
+                              IsChecked="{Binding NewRecurringIsIncome}"
+                              Style="{StaticResource LargeCheckBoxStyle}"/>
                         </StackPanel>
 
-                        <StackPanel Margin="0,0,10,0">
+                        <StackPanel Margin="0,0,15,0">
                             <TextBlock Text="Frequency"/>
                             <ComboBox Width="90"
                                 SelectedValue="{Binding NewRecurringFrequency}"
@@ -179,46 +381,47 @@
                     <StackPanel Orientation="Horizontal">
 
 
-                        <StackPanel Margin="0,0,10,0">
+                        <StackPanel Margin="0,0,15,0">
                             <TextBlock Text="Start date"/>
                             <DatePicker Width="120"
                                 SelectedDate="{Binding NewRecurringStartDate}" />
                         </StackPanel>
 
-                        <StackPanel Margin="0,0,10,0">
+                        <StackPanel Margin="0,0,15,0">
                             <TextBlock Text="End date (optional)"/>
                             <DatePicker Width="120"
                                 SelectedDate="{Binding NewRecurringEndDate}" />
                         </StackPanel>
 
-                        <StackPanel Margin="0,0,10,0">
+                        <StackPanel Margin="0,0,15,0">
                             <TextBlock Text="Yearly month"/>
                             <ComboBox Width="80"
                               SelectedValuePath="Tag"
                               SelectedValue="{Binding NewRecurringMonth}">
-                                <ComboBoxItem Content="1" Tag="1"/>
-                                <ComboBoxItem Content="2" Tag="2"/>
-                                <ComboBoxItem Content="3" Tag="3"/>
-                                <ComboBoxItem Content="4" Tag="4"/>
-                                <ComboBoxItem Content="5" Tag="5"/>
-                                <ComboBoxItem Content="6" Tag="6"/>
-                                <ComboBoxItem Content="7" Tag="7"/>
-                                <ComboBoxItem Content="8" Tag="8"/>
-                                <ComboBoxItem Content="9" Tag="9"/>
-                                <ComboBoxItem Content="10" Tag="10"/>
-                                <ComboBoxItem Content="11" Tag="11"/>
-                                <ComboBoxItem Content="12" Tag="12"/>
+                                <ComboBoxItem Content="January" Tag="1"/>
+                                <ComboBoxItem Content="February" Tag="2"/>
+                                <ComboBoxItem Content="March" Tag="3"/>
+                                <ComboBoxItem Content="April" Tag="4"/>
+                                <ComboBoxItem Content="May" Tag="5"/>
+                                <ComboBoxItem Content="June" Tag="6"/>
+                                <ComboBoxItem Content="July" Tag="7"/>
+                                <ComboBoxItem Content="August" Tag="8"/>
+                                <ComboBoxItem Content="September" Tag="9"/>
+                                <ComboBoxItem Content="October" Tag="10"/>
+                                <ComboBoxItem Content="November" Tag="11"/>
+                                <ComboBoxItem Content="December" Tag="12"/>
                             </ComboBox>
                         </StackPanel>
 
                         <Button Content="{Binding RecurringTransactionActionButtonText}"
                                 Width="80"
+                                Margin="0,0,15,0"
                                 VerticalAlignment="Center"
                                 Command="{Binding AddRecurringTransactionCommand}" />
 
                         <Button Content="Delete recurring"
                                 Width="110"
-                                Margin="5,0,0,0"
+                                Margin="0,0,0,0"
                                 VerticalAlignment="Center"
                                 Command="{Binding DeleteRecurringTransactionCommand}" />
                     </StackPanel>
